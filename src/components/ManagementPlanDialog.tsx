@@ -14,10 +14,10 @@ type Props = {
   onSaved: (message: string) => Promise<void>
 }
 
-type FormState = { cropId: string; soilProfileId: string; startDate: string; endDate: string; fFactor: string; sprinklerRateMmPerHour: string }
+type FormState = { cropId: string; soilProfileId: string; startDate: string; endDate: string; fFactor: string; sprinklerRateMmPerHour: string; minIrrigationIntervalDays: string }
 
-const emptyForm: FormState = { cropId: '', soilProfileId: '', startDate: '', endDate: '', fFactor: '', sprinklerRateMmPerHour: '' }
-const fromPlan = (plan: ManagementPlan): FormState => ({ cropId: plan.cropId, soilProfileId: plan.soilProfileId, startDate: plan.startDate, endDate: plan.endDate || '', fFactor: String(plan.fFactor), sprinklerRateMmPerHour: String(plan.sprinklerRateMmPerHour) })
+const emptyForm: FormState = { cropId: '', soilProfileId: '', startDate: '', endDate: '', fFactor: '', sprinklerRateMmPerHour: '', minIrrigationIntervalDays: '' }
+const fromPlan = (plan: ManagementPlan): FormState => ({ cropId: plan.cropId, soilProfileId: plan.soilProfileId, startDate: plan.startDate, endDate: plan.endDate || '', fFactor: String(plan.fFactor), sprinklerRateMmPerHour: String(plan.sprinklerRateMmPerHour), minIrrigationIntervalDays: String(plan.minIrrigationIntervalDays) })
 export function ManagementPlanDialog({ areaId, dialog, crops, soils, onClose, onSaved }: Props) {
   const readOnlyStartDate = dialog.mode === 'edit'
   const [form, setForm] = useState<FormState>(dialog.item ? fromPlan(dialog.item) : emptyForm)
@@ -52,6 +52,7 @@ export function ManagementPlanDialog({ areaId, dialog, crops, soils, onClose, on
       <SelectField label="Perfil de solo" required value={form.soilProfileId} error={errors.soilProfileId} disabled={dialog.mode === 'edit'} onChange={(value) => update('soilProfileId', value)} options={soils.map((soil) => [soil.id, soil.soilType])} emptyLabel="Selecione um perfil" />
       <div className="form-grid two-columns"><FormField label="Data inicial" required type="date" value={form.startDate} error={errors.startDate} disabled={readOnlyStartDate} onChange={(value) => update('startDate', value)} /><FormField label="Data final" type="date" value={form.endDate} error={errors.endDate} hint="Deixe em branco para manter o plano ativo." onChange={(value) => update('endDate', value)} /></div>
       <div className="form-grid two-columns"><FormField label="Fator de disponibilidade (F)" required type="number" min="0.0001" max="1" step="0.0001" value={form.fFactor} error={errors.fFactor} hint="Informe a fração decimal, por exemplo 0,50." onChange={(value) => update('fFactor', value)} /><FormField label="Taxa do aspersor (mm/h)" required type="number" min="0.0001" max="500" step="0.0001" value={form.sprinklerRateMmPerHour} error={errors.sprinklerRateMmPerHour} onChange={(value) => update('sprinklerRateMmPerHour', value)} /></div>
+      <FormField label="Intervalo mínimo de rega — TR (dias)" required type="number" min="1" max="10" step="1" value={form.minIrrigationIntervalDays} error={errors.minIrrigationIntervalDays} hint="Número inteiro de 1 a 10. Define quantos dias devem passar entre duas irrigações recomendadas." onChange={(value) => update('minIrrigationIntervalDays', value)} />
     </form>
   </ResourceDialog>
 }

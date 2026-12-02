@@ -29,7 +29,7 @@ export function ManagementPlanSummary({ activePlan, closedPlans, cropNames, soil
       <p className="plan-muted">Selecione uma área e configure um plano ativo para habilitar a primeira etapa.</p>
       <button className="button primary plan-summary-action" onClick={onCreate} disabled={loading || !canCreate}><Plus size={15} /> Configurar plano</button>
     </>}
-    {closedPlans.length > 0 && <div className="closed-plans"><div className="closed-plans-title"><ClipboardCheck size={15} /> Planos encerrados</div><p className="closed-plans-hint">Planos com data final são encerrados. Edite um plano para limpar a data final e torná-lo ativo.</p>{closedPlans.map((plan) => <div className="closed-plan" key={plan.id}><div><strong>{formatDate(plan.startDate)} — {formatDate(plan.endDate)}</strong><small>{cropNames[plan.cropId] || 'Cultura não encontrada'} · {soilNames[plan.soilProfileId] || 'Solo não encontrado'}</small></div><div className="closed-plan-meta"><span>{formatFactor(plan.fFactor)}</span><button className="icon-button" title="Editar plano encerrado" aria-label={`Editar plano de ${formatDate(plan.startDate)}`} onClick={() => onEdit(plan)}><Pencil size={14} /></button></div></div>)}</div>}
+    {closedPlans.length > 0 && <div className="closed-plans"><div className="closed-plans-title"><ClipboardCheck size={15} /> Planos encerrados</div><p className="closed-plans-hint">Planos com data final são encerrados. Edite um plano para limpar a data final e torná-lo ativo.</p>{closedPlans.map((plan) => <div className="closed-plan" key={plan.id}><div><strong>{formatDate(plan.startDate)} — {formatDate(plan.endDate)}</strong><small>{cropNames[plan.cropId] || 'Cultura não encontrada'} · {soilNames[plan.soilProfileId] || 'Solo não encontrado'} · TR {plan.minIrrigationIntervalDays}d</small></div><div className="closed-plan-meta"><span>{formatFactor(plan.fFactor)}</span><button className="icon-button" title="Editar plano encerrado" aria-label={`Editar plano de ${formatDate(plan.startDate)}`} onClick={() => onEdit(plan)}><Pencil size={14} /></button></div></div>)}</div>}
   </aside>
 }
 
@@ -40,6 +40,7 @@ function PlanDetails({ plan, cropNames, soilNames }: { plan: ManagementPlan; cro
     <PlanInfo icon={CalendarDays} label="Período do plano" value={`${formatDate(plan.startDate)} — ${formatDate(plan.endDate)}`} />
     <PlanInfo icon={Droplets} label="Fator de disponibilidade (F)" value={formatFactor(plan.fFactor)} />
     <PlanInfo icon={Waves} label="Taxa do aspersor" value={`${formatNumber(plan.sprinklerRateMmPerHour)} mm/h`} />
+    <PlanInfo icon={CalendarDays} label="Intervalo mínimo de rega (TR)" value={`${plan.minIrrigationIntervalDays} ${plan.minIrrigationIntervalDays === 1 ? 'dia' : 'dias'}`} />
   </div>
 }
 

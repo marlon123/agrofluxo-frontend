@@ -1,5 +1,5 @@
 import { apiClient, buildQuery } from './client'
-import type { AppliedIrrigation, AppliedIrrigationInput, Area, AreaInput, Crop, CropInput, DailyWeather, DailyWeatherInput, ManagementPlan, ManagementPlanInput, PagedResponse, SoilProfile, SoilProfileInput } from './types'
+import type { ManualIrrigation, ManualIrrigationInput, Area, AreaInput, Crop, CropInput, DailyWeather, DailyWeatherInput, ManagementPlan, ManagementPlanInput, PagedResponse, SoilProfile, SoilProfileInput } from './types'
 
 export const areasService = {
   list: (params: { page: number; size: number; sortBy?: 'name' | 'areaHectares'; direction?: 'asc' | 'desc' }) => apiClient.get<PagedResponse<Area>>(`/areas${buildQuery(params)}`),
@@ -37,7 +37,7 @@ export const dailyWeatherService = {
   upsert: (areaId: string, input: DailyWeatherInput) => apiClient.post<DailyWeather>(`/areas/${areaId}/daily-weather`, input),
 }
 
-export const appliedIrrigationService = {
-  list: (areaId: string, params: { from: string; to: string }) => apiClient.get<AppliedIrrigation[]>(`/areas/${areaId}/applied-irrigation${buildQuery(params)}`),
-  upsert: (areaId: string, input: AppliedIrrigationInput) => apiClient.post<AppliedIrrigation>(`/areas/${areaId}/applied-irrigation`, input),
+export const manualIrrigationService = {
+  list: (areaId: string, params: { from: string; to: string }) => apiClient.get<ManualIrrigation[]>(`/areas/${areaId}/manual-irrigation${buildQuery(params)}`),
+  upsert: (areaId: string, input: ManualIrrigationInput) => apiClient.post<ManualIrrigation>(`/areas/${areaId}/manual-irrigation`, input),
 }

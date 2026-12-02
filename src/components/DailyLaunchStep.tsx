@@ -23,7 +23,7 @@ export function DailyLaunchStep({ form, errors, history, loading, saving, saved,
 }
 
 function DailyLaunchHistory({ history, loading }: { history: DailyLaunchRecord[]; loading: boolean }) {
-  return <div className="daily-history"><div className="form-section-title"><span>Histórico de lançamentos</span><small>Até 366 dias</small></div>{loading ? <LoadingState /> : history.length === 0 ? <p className="daily-history-empty">Nenhum lançamento encontrado para o período consultado.</p> : <div className="daily-history-list">{history.slice(0, 12).map((entry) => <div className="daily-history-row" key={entry.date}><strong>{formatDate(entry.date)}</strong><span>ETP {formatValue(entry.etpMm)} · P {formatValue(entry.precipitationMm)} · IR {formatValue(entry.appliedIrrigationMm)}</span></div>)}</div>}</div>
+  return <div className="daily-history"><div className="form-section-title"><span>Histórico de lançamentos</span><small>Até 366 dias</small></div>{loading ? <LoadingState /> : history.length === 0 ? <p className="daily-history-empty">Nenhum lançamento encontrado para o período consultado.</p> : <div className="daily-history-list">{history.slice(0, 12).map((entry) => <div className="daily-history-row" key={entry.date}><strong>{formatDate(entry.date)}</strong><span>ETP {formatValue(entry.etpMm)} · P {formatValue(entry.precipitationMm)} · IR {formatValue(entry.manualIrrigationMm)}</span></div>)}</div>}</div>
 }
 
 function formatDate(value: string) { return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value}T00:00:00`)) }

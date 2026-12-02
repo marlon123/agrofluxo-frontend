@@ -6,7 +6,7 @@ import { DailyLaunchStep } from '../components/DailyLaunchStep'
 import { ReviewStep as ReviewStepWithContext } from '../components/ReviewStep'
 import { ErrorState, LoadingState } from '../components/ResourceFeedback'
 import { PageHeader } from '../components/PageHeader'
-import { appliedIrrigationService, areasService, cropsService, dailyWeatherService, managementPlansService, soilProfilesService } from '../lib/api/services'
+import { manualIrrigationService, areasService, cropsService, dailyWeatherService, managementPlansService, soilProfilesService } from '../lib/api/services'
 import { getApiErrorMessage, getFieldErrors } from '../lib/api/client'
 import { getManejoStepCompletion, isDailyDataValid } from '../lib/manejoFlow'
 import { getActiveManagementPlan, getClosedManagementPlans } from '../lib/managementPlans'
@@ -122,7 +122,7 @@ export function ManejoPage() {
     if (!date || date > todayUtc()) { setDailyLoading(false); return }
     try {
       const range = getDailyQueryRange(date)
-      const [weather, irrigation] = await Promise.all([dailyWeatherService.list(areaId, range), appliedIrrigationService.list(areaId, range)])
+      const [weather, irrigation] = await Promise.all([dailyWeatherService.list(areaId, range), manualIrrigationService.list(areaId, range)])
       if (requestId !== dailyRequest.current) return
       const values = getDailyFormValues(date, weather, irrigation)
       setDailyRecords(mergeDailyLaunchRecords(weather, irrigation))
@@ -145,14 +145,14 @@ export function ManejoPage() {
     try {
       await Promise.all([
         dailyWeatherService.upsert(selectedAreaId, { date: form.launchDate, etpMm: Number(form.etp), precipitationMm: Number(form.precipitation) }),
-        appliedIrrigationService.upsert(selectedAreaId, { date: form.launchDate, appliedIrrigationMm: Number(form.realIrrigation) }),
+        manualIrrigationService.upsert(selectedAreaId, { date: form.launchDate, manualIrrigationMm: Number(form.realIrrigation) }),
       ])
       setNotice('Lançamento diário salvo com sucesso.')
       await loadDailyEntries(selectedAreaId, form.launchDate)
       return true
     } catch (error) {
       const apiErrors = getFieldErrors(error)
-      const fieldErrors: Partial<Record<keyof FormState, string>> = { launchDate: apiErrors.date, etp: apiErrors.etpMm, precipitation: apiErrors.precipitationMm, realIrrigation: apiErrors.appliedIrrigationMm }
+      const fieldErrors: Partial<Record<keyof FormState, string>> = { launchDate: apiErrors.date, etp: apiErrors.etpMm, precipitation: apiErrors.precipitationMm, realIrrigation: apiErrors.manualIrrigationMm }
       setErrors(fieldErrors); setDailyError(getApiErrorMessage(error)); return false
     } finally { setDailySaving(false) }
   }

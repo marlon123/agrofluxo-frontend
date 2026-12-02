@@ -1,11 +1,11 @@
-import type { AppliedIrrigation, DailyWeather } from './api/types'
+import type { ManualIrrigation, DailyWeather } from './api/types'
 import type { DailyFormData } from './manejoFlow'
 
 export type DailyLaunchRecord = {
   date: string
   etpMm?: number
   precipitationMm?: number
-  appliedIrrigationMm?: number
+  manualIrrigationMm?: number
 }
 
 export function todayUtc() {
@@ -18,20 +18,20 @@ export function getDailyQueryRange(to: string) {
   return { from: date.toISOString().slice(0, 10), to }
 }
 
-export function mergeDailyLaunchRecords(weather: DailyWeather[], irrigation: AppliedIrrigation[]) {
+export function mergeDailyLaunchRecords(weather: DailyWeather[], irrigation: ManualIrrigation[]) {
   const records = new Map<string, DailyLaunchRecord>()
   weather.forEach((entry) => records.set(entry.date, { ...(records.get(entry.date) || { date: entry.date }), date: entry.date, etpMm: entry.etpMm, precipitationMm: entry.precipitationMm }))
-  irrigation.forEach((entry) => records.set(entry.date, { ...(records.get(entry.date) || { date: entry.date }), date: entry.date, appliedIrrigationMm: entry.appliedIrrigationMm }))
+  irrigation.forEach((entry) => records.set(entry.date, { ...(records.get(entry.date) || { date: entry.date }), date: entry.date, manualIrrigationMm: entry.manualIrrigationMm }))
   return [...records.values()].sort((a, b) => b.date.localeCompare(a.date))
 }
 
-export function getDailyFormValues(date: string, weather: DailyWeather[], irrigation: AppliedIrrigation[]) {
+export function getDailyFormValues(date: string, weather: DailyWeather[], irrigation: ManualIrrigation[]) {
   const weatherEntry = weather.find((entry) => entry.date === date)
   const irrigationEntry = irrigation.find((entry) => entry.date === date)
   return {
     etp: weatherEntry ? String(weatherEntry.etpMm) : '',
     precipitation: weatherEntry ? String(weatherEntry.precipitationMm) : '',
-    realIrrigation: irrigationEntry ? String(irrigationEntry.appliedIrrigationMm) : '',
+    realIrrigation: irrigationEntry ? String(irrigationEntry.manualIrrigationMm) : '',
     complete: Boolean(weatherEntry && irrigationEntry),
   }
 }
