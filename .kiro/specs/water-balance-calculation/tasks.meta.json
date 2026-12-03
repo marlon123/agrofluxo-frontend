@@ -1,0 +1,17 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Verificar o contrato do backend e adicionar os novos tipos em `src/lib/api/types.ts`": [
+      {
+        "executionId": "dc70611b-2261-47cb-bad6-41811eec9237",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796265055954
+      },
+      {
+        "executionId": "dc70611b-2261-47cb-bad6-41811eec9237",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796265224913
+      }
+    ]
+  }
+}

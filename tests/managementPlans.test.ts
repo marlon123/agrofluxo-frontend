@@ -58,7 +58,7 @@ test('carrega e combina lançamentos preservando valores zero', () => {
 })
 
 test('valida lançamentos diários aceitando zero e rejeitando data futura', () => {
-  const valid = { launchDate: '2026-01-01', irrigationDay: '1', etp: '0', precipitation: '0', realIrrigation: '0' }
+  const valid = { launchDate: '2026-01-01', etp: '0', precipitation: '0', realIrrigation: '0' }
   assert.deepEqual(validateDailyLaunchForm(valid), {})
   assert.ok(validateDailyLaunchForm({ ...valid, launchDate: '2999-01-01' }).launchDate)
   assert.ok(validateDailyLaunchForm({ ...valid, etp: '1.001' }).etp)

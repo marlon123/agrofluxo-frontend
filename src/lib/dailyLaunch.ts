@@ -47,6 +47,6 @@ export function validateDailyLaunchForm(form: DailyFormData) {
   }
   validateMillimeters('etp', 'a ETP')
   validateMillimeters('precipitation', 'a precipitação')
-  validateMillimeters('realIrrigation', 'a irrigação real aplicada')
+  validateMillimeters('realIrrigation', 'a irrigação manual aplicada')
   return errors
 }

@@ -1,6 +1,5 @@
 export type DailyFormData = {
   launchDate: string
-  irrigationDay: string
   etp: string
   precipitation: string
   realIrrigation: string
@@ -17,7 +16,6 @@ const hasNonNegativeNumber = (value: string) => value.trim() !== '' && Number.is
 
 export function isDailyDataValid(form: DailyFormData) {
   return Boolean(form.launchDate) &&
-    /^\d+$/.test(form.irrigationDay) && Number(form.irrigationDay) >= 1 &&
     hasNonNegativeNumber(form.etp) &&
     hasNonNegativeNumber(form.precipitation) &&
     hasNonNegativeNumber(form.realIrrigation)
