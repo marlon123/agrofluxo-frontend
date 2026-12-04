@@ -12,6 +12,240 @@
         "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
         "timestamp": 1796265224913
       }
+    ],
+    "2.1 Implementar a operação `calculate(areaId, input)` que envia `POST /areas/{areaId}/water-balance/calculate` e retorna `WaterBalanceResult`": [
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796334992552
+      },
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337536210
+      }
+    ],
+    "2.3 Implementar a operação `list(areaId, params)` que envia `GET /areas/{areaId}/water-balance` com parâmetros de consulta opcionais e retorna `PagedResponse<WaterBalanceResult>`": [
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796334995262
+      },
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337538958
+      }
+    ],
+    "2.5 Implementar a operação `get(areaId, date)` que envia `GET /areas/{areaId}/water-balance/{date}` e retorna `WaterBalanceResult`": [
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796334997760
+      },
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337541727
+      }
+    ],
+    "2. Implementar o `waterBalanceService` em `src/lib/api/services.ts`": [
+      {
+        "executionId": "9d1c2a69-b9b3-482a-a2f8-51e37bfcb14c",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337541809
+      }
+    ],
+    "3.1 Confirmar e ajustar o tratamento de `preconditions` no `ApiError`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601038
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337606933
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337642088
+      }
+    ],
+    "4. Checkpoint — Garantir que todos os testes passam antes de prosseguir para os componentes": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601131
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337645738
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337728474
+      }
+    ],
+    "5.1 Implementar a grade de indicadores com ETc, CAD, AFD inicial e AFD final (sempre presentes)": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601206
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337732151
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341099505
+      }
+    ],
+    "5.3 Implementar a seção de recomendação com renderização condicional": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601297
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337734906
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341102650
+      }
+    ],
+    "5.5 Implementar a seção de metadados com número de revisão e badge de revisão atual": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601381
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337737880
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341105475
+      }
+    ],
+    "6.1 Adicionar o estado `resultAvailable` ao `ManejoPage` e passar as props completas para o `ResultStep`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601512
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341110548
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341164105
+      }
+    ],
+    "6.2 Implementar a lógica de consulta automática ao montar (`waterBalanceService.get`) no `ResultStep`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601580
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341167906
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341298086
+      }
+    ],
+    "6.6 Implementar o disparo do cálculo via botão no `ResultStep`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601651
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341170931
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341301242
+      }
+    ],
+    "6.8 Implementar o tratamento de erros no `ResultStep`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601741
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341173709
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341304034
+      }
+    ],
+    "7. Checkpoint final — Garantir que todos os testes passam": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337601813
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341307125
+      },
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796342173265
+      }
+    ],
+    "3. Estender o `ApiError` em `src/lib/api/client.ts` para propagar `preconditions`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796337642216
+      }
+    ],
+    "5. Criar o componente `src/components/WaterBalanceResult.tsx`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341105681
+      }
+    ],
+    "6. Atualizar o estado do `ManejoPage` e refatorar o `ResultStep` em `src/pages/ManejoPage.tsx`": [
+      {
+        "executionId": "064f4e7a-a55e-4fbf-8496-6c24646fa035",
+        "chatSessionId": "sess_373d4570-bf35-4086-814c-4b0f008b239f",
+        "timestamp": 1796341304158
+      }
     ]
   }
 }

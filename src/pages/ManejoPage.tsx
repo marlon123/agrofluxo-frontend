@@ -6,12 +6,13 @@ import { DailyLaunchStep } from '../components/DailyLaunchStep'
 import { ReviewStep as ReviewStepWithContext } from '../components/ReviewStep'
 import { ErrorState, LoadingState } from '../components/ResourceFeedback'
 import { PageHeader } from '../components/PageHeader'
-import { manualIrrigationService, areasService, cropsService, dailyWeatherService, managementPlansService, soilProfilesService } from '../lib/api/services'
-import { getApiErrorMessage, getFieldErrors } from '../lib/api/client'
+import { manualIrrigationService, areasService, cropsService, dailyWeatherService, managementPlansService, soilProfilesService, waterBalanceService } from '../lib/api/services'
+import { ApiError, getApiErrorMessage, getFieldErrors } from '../lib/api/client'
+import { WaterBalanceResult as WaterBalanceResultComponent } from '../components/WaterBalanceResult'
 import { getManejoStepCompletion, isDailyDataValid } from '../lib/manejoFlow'
 import { getActiveManagementPlan, getClosedManagementPlans } from '../lib/managementPlans'
 import { getDailyFormValues, getDailyQueryRange, mergeDailyLaunchRecords, todayUtc, validateDailyLaunchForm } from '../lib/dailyLaunch'
-import type { Area, Crop, ManagementPlan, PagedResponse, SoilProfile } from '../lib/api/types'
+import type { Area, Crop, ManagementPlan, PagedResponse, PreconditionViolation, SoilProfile, WaterBalanceResult as WaterBalanceResultType } from '../lib/api/types'
 import type { DailyFormData } from '../lib/manejoFlow'
 import type { DailyLaunchRecord } from '../lib/dailyLaunch'
 
@@ -83,7 +84,7 @@ export function ManejoPage() {
   const soilNames = useMemo(() => Object.fromEntries(soils.map((soil) => [soil.id, soil.soilType])), [soils])
   const areaReady = Boolean(selectedAreaId && activePlan)
   const dailyDataValid = isDailyDataValid(form)
-  const resultAvailable = false
+  const [resultAvailable, setResultAvailable] = useState(false)
   const completedSteps = getManejoStepCompletion({ areaReady, dailyDataValid, reviewConfirmed, resultAvailable })
 
   const loadPlans = async (areaId: string, requestId: number) => {
@@ -99,11 +100,13 @@ export function ManejoPage() {
     }
   }
 
+  const handleResultAvailable = (available: boolean) => setResultAvailable(available)
+
   const selectArea = (areaId: string) => {
     const requestId = selectionRequest.current + 1
     selectionRequest.current = requestId
     dailyRequest.current += 1
-    setSelectedAreaId(areaId); setPlans([]); setPlansError(''); setNotice(''); setPlanDialog(null); setDailyRecords([]); setDailyError(''); setDailySaved(false); setForm((current) => ({ ...initialForm, launchDate: current.launchDate }))
+    setSelectedAreaId(areaId); setPlans([]); setPlansError(''); setNotice(''); setPlanDialog(null); setDailyRecords([]); setDailyError(''); setDailySaved(false); setResultAvailable(false); setForm((current) => ({ ...initialForm, launchDate: current.launchDate }))
     if (areaId) { void loadPlans(areaId, requestId); if (form.launchDate) void loadDailyEntries(areaId, form.launchDate) }
   }
 
@@ -136,7 +139,7 @@ export function ManejoPage() {
   }
 
   const updateDailyField = (field: keyof FormState, value: string) => { setForm((current) => ({ ...current, [field]: value })); setErrors((current) => ({ ...current, [field]: undefined })); setDailySaved(false); setReviewConfirmed(false) }
-  const handleDailyDateChange = (value: string) => { setForm((current) => ({ ...current, launchDate: value, etp: '', precipitation: '', realIrrigation: '' })); setErrors({}); setDailyError(''); setDailySaved(false); setReviewConfirmed(false); if (selectedAreaId && value) void loadDailyEntries(selectedAreaId, value) }
+  const handleDailyDateChange = (value: string) => { setForm((current) => ({ ...current, launchDate: value, etp: '', precipitation: '', realIrrigation: '' })); setErrors({}); setDailyError(''); setDailySaved(false); setReviewConfirmed(false); setResultAvailable(false); if (selectedAreaId && value) void loadDailyEntries(selectedAreaId, value) }
   const saveDailyData = async () => {
     const nextErrors = validateDailyLaunchForm(form)
     if (Object.keys(nextErrors).length) { setErrors(nextErrors); return false }
@@ -172,7 +175,7 @@ export function ManejoPage() {
     <PageHeader eyebrow="Operação" title="Manejo hídrico" description="Percorra as etapas para preparar um balanço hídrico." />
     {notice && <div className="success-banner">{notice}<button onClick={() => setNotice('')} aria-label="Fechar mensagem">×</button></div>}
     <section className="workflow-stepper" aria-label="Etapas do manejo hídrico">{steps.map((step, index) => { const Icon = step.icon; const isCurrent = index === currentStep; const isCompleted = completedSteps[index] && !isCurrent; return <button key={step.title} className={`workflow-step ${isCurrent ? 'current' : ''} ${isCompleted ? 'completed' : ''}`} onClick={() => goToStep(index)} aria-current={isCurrent ? 'step' : undefined}><span className="step-index">{isCompleted ? <Check size={14} /> : index + 1}</span><span className="step-copy"><strong>{step.title}</strong><small>{step.description}</small></span>{index < steps.length - 1 && <ChevronRight className="step-chevron" size={17} />}{isCurrent && <Icon className="step-mobile-icon" size={17} />}</button> })}</section>
-    <div className="workflow-content">{currentStep === 0 && <AreaStep areas={areas} selectedAreaId={selectedAreaId} selectedArea={selectedArea} onAreaChange={selectArea} catalogLoading={catalogLoading} catalogError={catalogError} onRetryCatalogs={loadCatalogs} activePlan={activePlan} closedPlans={closedPlans} cropNames={cropNames} soilNames={soilNames} plansLoading={plansLoading} plansError={plansError} onRetryPlans={retryPlans} onCreatePlan={openCreatePlan} onEditPlan={openEditPlan} areaReady={areaReady} onNext={next} />}{currentStep === 1 && <DailyLaunchStep form={form} errors={errors} history={dailyRecords} loading={dailyLoading} saving={dailySaving} saved={dailySaved} error={dailyError} onChange={updateDailyField} onDateChange={handleDailyDateChange} onBack={previous} onSave={saveDailyData} onContinue={continueDaily} />}{currentStep === 2 && <ReviewStepWithContext form={form} selectedArea={selectedArea} activePlan={activePlan} cropNames={cropNames} soilNames={soilNames} onBack={() => goToStep(1)} onNext={next} />}{currentStep === 3 && <ResultStep onBack={() => goToStep(2)} />}</div>
+    <div className="workflow-content">{currentStep === 0 && <AreaStep areas={areas} selectedAreaId={selectedAreaId} selectedArea={selectedArea} onAreaChange={selectArea} catalogLoading={catalogLoading} catalogError={catalogError} onRetryCatalogs={loadCatalogs} activePlan={activePlan} closedPlans={closedPlans} cropNames={cropNames} soilNames={soilNames} plansLoading={plansLoading} plansError={plansError} onRetryPlans={retryPlans} onCreatePlan={openCreatePlan} onEditPlan={openEditPlan} areaReady={areaReady} onNext={next} />}{currentStep === 1 && <DailyLaunchStep form={form} errors={errors} history={dailyRecords} loading={dailyLoading} saving={dailySaving} saved={dailySaved} error={dailyError} onChange={updateDailyField} onDateChange={handleDailyDateChange} onBack={previous} onSave={saveDailyData} onContinue={continueDaily} />}{currentStep === 2 && <ReviewStepWithContext form={form} selectedArea={selectedArea} activePlan={activePlan} cropNames={cropNames} soilNames={soilNames} onBack={() => goToStep(1)} onNext={next} />}{currentStep === 3 && <ResultStep areaId={selectedAreaId} date={form.launchDate} canCalculate={areaReady && dailyDataValid && reviewConfirmed} onResultAvailable={handleResultAvailable} onBack={() => goToStep(2)} />}</div>
     {planDialog && selectedAreaId && <ManagementPlanDialog areaId={selectedAreaId} dialog={planDialog} crops={crops} soils={soils} onClose={() => setPlanDialog(null)} onSaved={onPlanSaved} />}
   </div>
 }
@@ -186,4 +189,120 @@ function DailyStep({ form, errors, updateField, onBack, onNext }: { form: FormSt
 function Field({ label, hint, suffix, type, min, step, value, error, onChange }: { label: string; hint: string; suffix?: string; type: string; min?: string; step?: string; value: string; error?: string; onChange: (value: string) => void }) { return <label className={`form-field ${error ? 'has-error' : ''}`}><span className="field-label">{label}</span><span className="field-control"><input type={type} min={min} step={step} value={value} onChange={(event) => onChange(event.target.value)} />{suffix && <em>{suffix}</em>}</span><small>{error ?? hint}</small></label> }
 function ReviewStep({ form, onBack, onNext }: { form: FormState; onBack: () => void; onNext: () => void }) { return <section className="panel workflow-panel review-panel"><div className="workflow-panel-header"><div><span className="panel-kicker">Etapa 3 de 4</span><h2>Revise as informações</h2><p>Confira os dados que serão preparados para a execução do balanço.</p></div><ClipboardCheck className="workflow-header-icon" size={22} /></div><div className="review-grid"><ReviewGroup title="Área e plano de manejo" items={['Área de cultivo', 'Cultura', 'Perfil de solo']} empty /><ReviewGroup title="Lançamento" items={[['Data do lançamento', form.launchDate]]} /><ReviewGroup title="Dados meteorológicos" items={[['ETP', `${form.etp} mm`], ['Precipitação (P)', `${form.precipitation} mm`]]} /><ReviewGroup title="Irrigação manual aplicada (IM)" items={[['Lâmina aplicada', `${form.realIrrigation} mm`]]} /></div><div className="review-warning"><AlertCircle size={16} /><span>A execução ainda não está disponível. Esta etapa apenas organiza a revisão dos dados.</span></div><div className="workflow-actions"><button className="button secondary" onClick={onBack}><ArrowLeft size={16} /> Voltar e corrigir</button><button className="button primary" disabled onClick={onNext}>Consultar resultado <ArrowRight size={16} /></button></div></section> }
 function ReviewGroup({ title, items, empty }: { title: string; items: (string | [string, string])[]; empty?: boolean }) { return <div className="review-group"><h3>{title}</h3>{empty ? <div className="review-empty">Selecione uma área para carregar os dados do plano.</div> : items.map((item) => { const [label, value] = Array.isArray(item) ? item : [item, '—']; return <div className="review-row" key={label}><span>{label}</span><strong>{value || '—'}</strong></div> })}</div> }
-function ResultStep({ onBack }: { onBack: () => void }) { return <section className="panel workflow-panel result-panel"><div className="workflow-panel-header"><div><span className="panel-kicker">Etapa 4 de 4</span><h2>Resultado do balanço hídrico</h2><p>Esta área está preparada para receber os resultados do backend.</p></div><Waves className="workflow-header-icon" size={22} /></div><div className="result-empty"><div className="result-icon"><LockKeyhole size={22} /></div><h3>Resultado indisponível</h3><p>O balanço ainda não foi executado. Quando a integração estiver disponível, os indicadores e a recomendação aparecerão aqui.</p><div className="result-preview-grid"><span>ETc (mm)</span><span>CAD (mm)</span><span>AFD inicial (mm)</span><span>AFD final (mm)</span><span>Déficit hídrico — DH (mm)</span><span>Tempo do aspersor</span></div></div><div className="workflow-actions"><button className="button secondary" onClick={onBack}><ArrowLeft size={16} /> Voltar para revisão</button></div></section> }
+function extractPreconditions(err: unknown): PreconditionViolation[] {
+  if (!(err instanceof ApiError)) return []
+  if (err.status !== 422) return []
+  return err.problem.preconditions ?? []
+}
+
+function getCalculateErrorMessage(err: unknown): string {
+  if (err instanceof ApiError && err.status === 409)
+    return 'Outra operação está em andamento para esta área. Aguarde e tente novamente.'
+  return getApiErrorMessage(err)
+}
+
+function ResultStep({ areaId, date, canCalculate, onResultAvailable, onBack }: { areaId: string; date: string; canCalculate: boolean; onResultAvailable: (available: boolean) => void; onBack: () => void }) {
+  const [result, setResult] = useState<WaterBalanceResultType | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [calculating, setCalculating] = useState(false)
+  const [error, setError] = useState('')
+  const [preconditionErrors, setPreconditionErrors] = useState<PreconditionViolation[]>([])
+  const fetchRef = useRef(0)
+
+  useEffect(() => {
+    if (!areaId || !date) return
+    const requestId = fetchRef.current + 1
+    fetchRef.current = requestId
+    setResult(null)
+    setError('')
+    setPreconditionErrors([])
+    setLoading(true)
+    void waterBalanceService.get(areaId, date).then((res) => {
+      if (requestId !== fetchRef.current) return
+      setResult(res)
+      onResultAvailable(true)
+    }).catch((err: unknown) => {
+      if (requestId !== fetchRef.current) return
+      if (err instanceof ApiError && err.status === 404) {
+        // Silently treat 404 as "no result yet" — just show the calculate button
+        return
+      }
+      setError(getApiErrorMessage(err))
+    }).finally(() => {
+      if (requestId === fetchRef.current) setLoading(false)
+    })
+  }, [areaId, date]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleCalculate = async () => {
+    if (!areaId || !date) return
+    setCalculating(true)
+    setError('')
+    setPreconditionErrors([])
+    try {
+      const res = await waterBalanceService.calculate(areaId, { date })
+      setResult(res)
+      onResultAvailable(true)
+    } catch (err) {
+      const preconditions = extractPreconditions(err)
+      if (preconditions.length > 0) {
+        setPreconditionErrors(preconditions)
+      } else {
+        setError(getCalculateErrorMessage(err))
+      }
+    } finally {
+      setCalculating(false)
+    }
+  }
+
+  return (
+    <section className="panel workflow-panel result-panel">
+      <div className="workflow-panel-header">
+        <div>
+          <span className="panel-kicker">Etapa 4 de 4</span>
+          <h2>Resultado do balanço hídrico</h2>
+          <p>Consulte ou dispare o cálculo do balanço para a área e data selecionadas.</p>
+        </div>
+        <Waves className="workflow-header-icon" size={22} />
+      </div>
+
+      {!canCalculate ? (
+        <div className="result-empty">
+          <div className="result-icon"><LockKeyhole size={22} /></div>
+          <h3>Pré-requisitos não atendidos</h3>
+          <p>Complete as etapas anteriores para executar o cálculo.</p>
+        </div>
+      ) : loading ? (
+        <div className="result-empty">
+          <LoadingState />
+        </div>
+      ) : result ? (
+        <WaterBalanceResultComponent result={result} />
+      ) : (
+        <div className="result-empty">
+          <div className="result-icon"><LockKeyhole size={22} /></div>
+          <h3>Resultado indisponível</h3>
+          <p>Nenhum balanço encontrado para esta área e data. Clique em "Calcular balanço" para executar.</p>
+          {error && <p className="result-error">{error}</p>}
+          {preconditionErrors.length > 0 && (
+            <ul className="result-precondition-errors">
+              {preconditionErrors.map((v, i) => <li key={i}>{v.message}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div className="workflow-actions">
+        <button className="button secondary" onClick={onBack}><ArrowLeft size={16} /> Voltar para revisão</button>
+        {canCalculate && (
+          <button
+            className="button primary"
+            disabled={loading || calculating}
+            onClick={() => { void handleCalculate() }}
+          >
+            {calculating ? <><span className="spinner" aria-hidden="true" /> Calculando…</> : result ? 'Recalcular' : 'Calcular balanço'}
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}

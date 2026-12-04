@@ -18,8 +18,8 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
   - Adicionar o tipo `WaterBalanceListParams` com os campos opcionais `from`, `to`, `page` e `size`
   - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 7.1, 7.2, 7.3, 7.4_
 
-- [ ] 2. Implementar o `waterBalanceService` em `src/lib/api/services.ts`
-  - [ ] 2.1 Implementar a operação `calculate(areaId, input)` que envia `POST /areas/{areaId}/water-balance/calculate` e retorna `WaterBalanceResult`
+- [x] 2. Implementar o `waterBalanceService` em `src/lib/api/services.ts`
+  - [x] 2.1 Implementar a operação `calculate(areaId, input)` que envia `POST /areas/{areaId}/water-balance/calculate` e retorna `WaterBalanceResult`
     - Seguir o mesmo padrão de exportação de `areasService` e `dailyWeatherService`
     - _Requisitos: 2.1, 2.4, 2.5_
 
@@ -29,7 +29,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com mock de `apiClient.post`
     - **Valida: Requisitos 2.1, 2.4**
 
-  - [ ] 2.3 Implementar a operação `list(areaId, params)` que envia `GET /areas/{areaId}/water-balance` com parâmetros de consulta opcionais e retorna `PagedResponse<WaterBalanceResult>`
+  - [x] 2.3 Implementar a operação `list(areaId, params)` que envia `GET /areas/{areaId}/water-balance` com parâmetros de consulta opcionais e retorna `PagedResponse<WaterBalanceResult>`
     - Usar `buildQuery` para serializar `WaterBalanceListParams`
     - _Requisitos: 2.2, 2.5_
 
@@ -39,7 +39,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com mock de `apiClient.get`
     - **Valida: Requisito 2.2**
 
-  - [ ] 2.5 Implementar a operação `get(areaId, date)` que envia `GET /areas/{areaId}/water-balance/{date}` e retorna `WaterBalanceResult`
+  - [x] 2.5 Implementar a operação `get(areaId, date)` que envia `GET /areas/{areaId}/water-balance/{date}` e retorna `WaterBalanceResult`
     - _Requisitos: 2.3, 2.5_
 
   - [ ]* 2.6 Escrever testes de propriedade para `get` — URL correta
@@ -48,8 +48,8 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com mock de `apiClient.get`
     - **Valida: Requisito 2.3**
 
-- [ ] 3. Estender o `ApiError` em `src/lib/api/client.ts` para propagar `preconditions`
-  - [ ] 3.1 Confirmar e ajustar o tratamento de `preconditions` no `ApiError`
+- [x] 3. Estender o `ApiError` em `src/lib/api/client.ts` para propagar `preconditions`
+  - [x] 3.1 Confirmar e ajustar o tratamento de `preconditions` no `ApiError`
     - Verificar que o campo `preconditions` presente no corpo de uma resposta 422 é preservado em `problem.preconditions` sem perder itens, alterar mensagens ou reordenar entradas
     - Não é necessária alteração de código se `ProblemDetails` já usa `[key: string]: unknown` — apenas confirmar que a extensão do tipo é suficiente
     - _Requisitos: 1.4_
@@ -60,11 +60,11 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com mock de `fetch` retornando 422 com body gerado
     - **Valida: Requisito 1.4**
 
-- [ ] 4. Checkpoint — Garantir que todos os testes passam antes de prosseguir para os componentes
+- [x] 4. Checkpoint — Garantir que todos os testes passam antes de prosseguir para os componentes
   - Garantir que todos os testes passam, tirar dúvidas com o usuário se necessário.
 
-- [ ] 5. Criar o componente `src/components/WaterBalanceResult.tsx`
-  - [ ] 5.1 Implementar a grade de indicadores com ETc, CAD, AFD inicial e AFD final (sempre presentes)
+- [x] 5. Criar o componente `src/components/WaterBalanceResult.tsx`
+  - [x] 5.1 Implementar a grade de indicadores com ETc, CAD, AFD inicial e AFD final (sempre presentes)
     - Aceitar `result: WaterBalanceResult` como prop tipada
     - Exibir a data do cálculo na grade
     - _Requisitos: 4.1, 4.5_
@@ -75,7 +75,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com render do componente
     - **Valida: Requisito 4.1**
 
-  - [ ] 5.3 Implementar a seção de recomendação com renderização condicional
+  - [x] 5.3 Implementar a seção de recomendação com renderização condicional
     - Se `irrigationRecommended === true`: exibir `recommendedIrrigationMm` em mm e `sprinklerRuntimeHours` em horas
     - Se `irrigationRecommended === false`: exibir `noIrrigationReason`
     - _Requisitos: 4.2, 4.3_
@@ -87,7 +87,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com render do componente
     - **Valida: Requisitos 4.2, 4.3**
 
-  - [ ] 5.5 Implementar a seção de metadados com número de revisão e badge de revisão atual
+  - [x] 5.5 Implementar a seção de metadados com número de revisão e badge de revisão atual
     - Exibir o campo `revision`
     - Exibir indicação visual quando `current === true`
     - _Requisitos: 4.4_
@@ -98,14 +98,14 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com render do componente
     - **Valida: Requisito 4.4**
 
-- [ ] 6. Atualizar o estado do `ManejoPage` e refatorar o `ResultStep` em `src/pages/ManejoPage.tsx`
-  - [ ] 6.1 Adicionar o estado `resultAvailable` ao `ManejoPage` e passar as props completas para o `ResultStep`
+- [x] 6. Atualizar o estado do `ManejoPage` e refatorar o `ResultStep` em `src/pages/ManejoPage.tsx`
+  - [x] 6.1 Adicionar o estado `resultAvailable` ao `ManejoPage` e passar as props completas para o `ResultStep`
     - Substituir `const resultAvailable = false` por `const [resultAvailable, setResultAvailable] = useState(false)`
     - Adicionar o callback `handleResultAvailable` e resetar `resultAvailable` em `selectArea` e em `handleDailyDateChange`
     - Passar as props `areaId`, `date`, `canCalculate` e `onResultAvailable` para o `ResultStep`
     - _Requisitos: 3.1, 3.5_
 
-  - [ ] 6.2 Implementar a lógica de consulta automática ao montar (`waterBalanceService.get`) no `ResultStep`
+  - [x] 6.2 Implementar a lógica de consulta automática ao montar (`waterBalanceService.get`) no `ResultStep`
     - Ao receber `areaId` e `date` não vazios, chamar `waterBalanceService.get(areaId, date)` sem interação do usuário
     - HTTP 404 na consulta inicial: exibir botão "Calcular balanço" sem mensagem de erro
     - Outros erros: exibir mensagem via `getApiErrorMessage`
@@ -130,7 +130,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com mock de `waterBalanceService.get`
     - **Valida: Requisito 6.5**
 
-  - [ ] 6.6 Implementar o disparo do cálculo via botão no `ResultStep`
+  - [x] 6.6 Implementar o disparo do cálculo via botão no `ResultStep`
     - Ao clicar em "Calcular balanço", chamar `waterBalanceService.calculate(areaId, { date })`
     - Enquanto `calculating === true`: desabilitar botão e exibir indicador de processamento
     - Após sucesso: passar o `WaterBalanceResult` para o componente e chamar `onResultAvailable(true)`
@@ -142,7 +142,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com mock de `waterBalanceService.calculate`
     - **Valida: Requisito 3.2**
 
-  - [ ] 6.8 Implementar o tratamento de erros no `ResultStep`
+  - [x] 6.8 Implementar o tratamento de erros no `ResultStep`
     - HTTP 400: exibir `problem.detail` via `getApiErrorMessage`
     - HTTP 404 (no `calculate`): exibir mensagem via `getApiErrorMessage`
     - HTTP 409: exibir mensagem fixa `"Outra operação está em andamento para esta área. Aguarde e tente novamente."`
@@ -163,7 +163,7 @@ Conectar o wizard de quatro etapas do `ManejoPage` ao motor de cálculo do balan
     - Usar `fast-check` com `ApiError` gerado aleatoriamente
     - **Valida: Requisito 5.5**
 
-- [ ] 7. Checkpoint final — Garantir que todos os testes passam
+- [x] 7. Checkpoint final — Garantir que todos os testes passam
   - Garantir que todos os testes passam, tirar dúvidas com o usuário se necessário.
 
 ## Notes

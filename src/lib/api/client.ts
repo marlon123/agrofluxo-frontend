@@ -13,6 +13,9 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } })
   if (response.status === 204) return undefined as T
   const raw = await response.text()
+  // JSON.parse preserves all fields from the response body, including `preconditions` from 422
+  // responses. ProblemDetails is typed with `preconditions?: PreconditionViolation[]` and
+  // `[key: string]: unknown`, so the full payload reaches `error.problem.preconditions` unchanged.
   let body: T | ProblemDetails = {} as T
   if (raw) { try { body = JSON.parse(raw) as T | ProblemDetails } catch { body = { detail: raw } } }
   if (!response.ok) throw new ApiError(response.status, body as ProblemDetails)
