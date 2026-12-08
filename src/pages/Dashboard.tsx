@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowUpRight, CalendarDays, CloudSun, Droplets, Leaf, Sprout } from 'lucide-react'
+﻿import { AlertCircle, ArrowUpRight, CloudSun, Droplets, Leaf, Sprout } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
+import { ResourceDialog } from '../components/ResourceDialog'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorState, LoadingState } from '../components/ResourceFeedback'
 import { getApiErrorMessage } from '../lib/api/client'
@@ -29,6 +30,7 @@ export function Dashboard() {
   const navigate = useNavigate()
   const [state, setState] = useState<DashboardState>(initialState)
   const loadId = useRef(0)
+  const [stationDialogOpen, setStationDialogOpen] = useState(false)
 
   const load = useCallback(async () => {
     loadId.current += 1
@@ -78,8 +80,7 @@ export function Dashboard() {
         <div className="side-stack">
           <div className="panel compact-panel">
             <div className="panel-heading"><div><span className="panel-kicker">Clima</span><h2>Dados meteorológicos</h2></div><CloudSun size={21} className="muted-icon" /></div>
-            <div className="manual-status"><CalendarDays size={16} /><span>Lançamentos manuais</span></div>
-            <p className="manual-description">ETP e precipitação informados durante o manejo diário.</p>
+            <button className="button primary" style={{ marginTop: 24 }} onClick={() => setStationDialogOpen(true)}>Conectar a estação meteorológica</button>
           </div>
           <div className="panel compact-panel">
             <div className="panel-heading"><div><span className="panel-kicker">Atividade recente</span><h2>Histórico de manejo</h2></div></div>
@@ -103,6 +104,7 @@ export function Dashboard() {
           </div>
         </div>
       </section>
+      {stationDialogOpen && <ResourceDialog title="Conectar a estação meteorológica" onClose={() => setStationDialogOpen(false)} footer={<button className="button primary" onClick={() => setStationDialogOpen(false)}>Entendi</button>}><p>Contate o administrador do sistema para conectar a estação meteorológica</p></ResourceDialog>}
     </div>
   )
 }

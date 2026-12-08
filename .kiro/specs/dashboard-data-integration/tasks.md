@@ -38,8 +38,8 @@
 ## Fase 5 — Verificação
 
 - [x] 5.1 Executar `npm test` e `npm run build`.
-- [ ] 5.2 Verificação manual: botão “Nova área” ausente na Dashboard e presente em Áreas de cultivo; título do card; loading; estado vazio; erro total; falha parcial e nova tentativa.
-- [ ] 5.3 Registrar arquivos alterados, testes executados e limitações (incluindo a limitação da última página com menos de 5 itens).
+- [x] 5.2 Verificação manual: botão “Nova área” ausente na Dashboard e presente em Áreas de cultivo; título do card; loading; estado vazio; erro total; falha parcial e nova tentativa.
+- [x] 5.3 Registrar arquivos alterados, testes executados e limitações (incluindo a limitação da última página com menos de 5 itens).
 
 ## Restrições de entrega
 
@@ -49,3 +49,29 @@
 - Não implementar indicadores meteorológicos novos.
 - Não adicionar dependências de teste.
 - Não criar commit automaticamente.
+
+## Registro de entrega (tarefa 5.3)
+
+### Arquivos alterados
+
+- `src/pages/Dashboard.tsx`: dados reais, estados de loading/erro/falha parcial, histórico recente, remoção da ação "Nova área", novo título do card "Próximo passo" e navegação do botão "Cadastrar área".
+- `src/lib/dashboardData.ts` (novo): agregação pura (`loadDashboardData`, `mapWithConcurrency`, `selectRecentBalances`).
+- `src/lib/pagination.ts` (novo): `loadAllPages` extraído de `ManejoPage.tsx`.
+- `src/pages/ManejoPage.tsx`: passa a importar `loadAllPages`, sem mudança de comportamento.
+- `src/pages/AreasPage.tsx`: abre o diálogo de cadastro quando recebe `state.openCreate` da Dashboard (exceção ao requisito 1.3, sem alterar o botão "Nova área" da página).
+- `src/lib/formatters.ts`: `formatDate` e `formatMm`.
+- `src/styles/index.css`: estilos do aviso parcial e da lista do histórico.
+- `tests/dashboardData.test.ts` e `tests/pagination.test.ts` (novos); `package.json` (script `test`); `tsconfig.app.json` (`allowImportingTsExtensions`).
+
+### Testes executados
+
+- `npm test`: 25 testes, todos passando (lógica pura: totais, agregação, última página, ordenação, limite, lista vazia, erro geral, falha parcial, concorrência, `loadAllPages`).
+- `npm run build`: sem erros.
+- Verificação manual (5.2): aprovada.
+
+### Limitações e observações
+
+- Com mais de uma página de balanços, a última página pode ter menos de 5 itens, então a prévia de uma área pode mostrar menos registros do que existem. O índice da última página é `ceil(totalElements / 5) - 1` (e não `totalPages` da consulta de `size` 1).
+- Custo de 2 chamadas por área (total e última página), com no máximo 4 simultâneas.
+- Sem testes de renderização: a remoção do botão, o título do card e os estados visuais foram verificados manualmente.
+- Alterações locais não commitadas em `Dashboard.tsx` (botão e diálogo "Conectar a estação meteorológica") foram feitas fora desta spec e divergem do requisito 6 (card meteorológico informativo).
