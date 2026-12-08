@@ -18,3 +18,9 @@ const measurementUnitLabels: Record<MeasurementUnit, string> = {
 export function formatMeasurementUnit(unit: MeasurementUnit | null | undefined) {
   return unit ? measurementUnitLabels[unit] ?? unit : ''
 }
+export function formatDate(value: string) {
+  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value}T00:00:00`))
+}
+export function formatMm(value: number) {
+  return `${value.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mm`
+}

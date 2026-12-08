@@ -1,5 +1,6 @@
 import { Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { Pagination } from '../components/Pagination'
@@ -18,7 +19,11 @@ const toNumberOrNull = (value: string) => value.trim() === '' ? null : Number(va
 const toAreaInput = (form: FormState): AreaInput => ({ name: form.name.trim(), areaHectares: toNumberOrNull(form.areaHectares), latitude: toNumberOrNull(form.latitude), longitude: toNumberOrNull(form.longitude), generalCharacteristics: form.generalCharacteristics.trim() || null, irrigationSystemType: (form.irrigationSystemType || null) as IrrigationSystemType | null, systemFlowRate: toNumberOrNull(form.systemFlowRate), irrigationEfficiency: toNumberOrNull(form.irrigationEfficiency) })
 
 export function AreasPage() {
-  const [result, setResult] = useState<PagedResponse<Area> | null>(null); const [page, setPage] = useState(0); const [sortBy, setSortBy] = useState<'name' | 'areaHectares'>('name'); const [direction, setDirection] = useState<'asc' | 'desc'>('asc'); const [search, setSearch] = useState(''); const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [dialog, setDialog] = useState<{ mode: 'create' | 'edit' | 'view'; item?: Area } | null>(null); const [dialogLoading, setDialogLoading] = useState(false)
+  // A Dashboard navega para cá com `state.openCreate` para abrir direto o cadastro de área.
+  const location = useLocation(); const navigate = useNavigate()
+  const [openCreateOnMount] = useState(() => (location.state as { openCreate?: boolean } | null)?.openCreate === true)
+  useEffect(() => { if (openCreateOnMount) navigate(location.pathname, { replace: true, state: null }) }, [])
+  const [result, setResult] = useState<PagedResponse<Area> | null>(null); const [page, setPage] = useState(0); const [sortBy, setSortBy] = useState<'name' | 'areaHectares'>('name'); const [direction, setDirection] = useState<'asc' | 'desc'>('asc'); const [search, setSearch] = useState(''); const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [dialog, setDialog] = useState<{ mode: 'create' | 'edit' | 'view'; item?: Area } | null>(openCreateOnMount ? { mode: 'create' } : null); const [dialogLoading, setDialogLoading] = useState(false)
   const load = async () => { setLoading(true); setError(''); try { setResult(await areasService.list({ page, size: PAGE_SIZE, sortBy, direction })) } catch (err) { setError(getApiErrorMessage(err)) } finally { setLoading(false) } }
   useEffect(() => { void load() }, [page, sortBy, direction])
   const visibleAreas = useMemo(() => (result?.content || []).filter((area) => area.name.toLocaleLowerCase().includes(search.toLocaleLowerCase().trim())), [result, search])

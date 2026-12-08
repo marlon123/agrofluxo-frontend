@@ -11,6 +11,7 @@ import { ApiError, getApiErrorMessage, getFieldErrors } from '../lib/api/client'
 import { WaterBalanceResult as WaterBalanceResultComponent } from '../components/WaterBalanceResult'
 import { getManejoStepCompletion, isDailyDataValid } from '../lib/manejoFlow'
 import { getActiveManagementPlan, getClosedManagementPlans } from '../lib/managementPlans'
+import { loadAllPages } from '../lib/pagination'
 import { getDailyFormValues, getDailyQueryRange, mergeDailyLaunchRecords, todayUtc, validateDailyLaunchForm } from '../lib/dailyLaunch'
 import type { Area, Crop, ManagementPlan, PagedResponse, PreconditionViolation, SoilProfile, WaterBalanceResult as WaterBalanceResultType } from '../lib/api/types'
 import type { DailyFormData } from '../lib/manejoFlow'
@@ -27,17 +28,6 @@ const steps: Step[] = [
 ]
 const initialForm: FormState = { launchDate: '', etp: '', precipitation: '', realIrrigation: '' }
 
-async function loadAllPages<T>(loadPage: (page: number) => Promise<PagedResponse<T>>) {
-  const records: T[] = []
-  let page = 0
-  let result: PagedResponse<T>
-  do {
-    result = await loadPage(page)
-    records.push(...result.content)
-    page += 1
-  } while (page < result.totalPages)
-  return records
-}
 
 export function ManejoPage() {
   const [currentStep, setCurrentStep] = useState(0)
