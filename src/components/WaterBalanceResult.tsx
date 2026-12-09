@@ -1,4 +1,5 @@
 import { BadgeCheck, CalendarDays, Clock, Droplets, FlaskConical, Gauge, Hash, Leaf, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { InfoDialogButton } from './InfoDialogButton'
 import type { WaterBalanceResult as WaterBalanceResultType } from '../lib/api/types'
 
 type Props = {
@@ -35,32 +36,31 @@ export function WaterBalanceResult({ result }: Props) {
 
       {/* Seção de recomendação */}
       <div className="wb-section">
-        {results.irrigationRecommended ? (
-          <div className="wb-recommendation wb-recommendation-yes">
-            <div className="wb-rec-header">
-              <ThumbsUp size={15} />
-              <span>Irrigação recomendada</span>
-            </div>
-            <div className="wb-rec-fields">
-              <WbIndicator icon={Droplets} label="Volume (déficit hídrico)" value={fmtMm(results.waterDeficitMm)} />
+        <div className={`wb-recommendation ${results.irrigationRecommended ? 'wb-recommendation-yes' : 'wb-recommendation-no'}`}>
+          <div className="wb-rec-header">
+            {results.irrigationRecommended ? <ThumbsUp size={15} /> : <ThumbsDown size={15} />}
+            <span>{results.irrigationRecommended ? 'Irrigação recomendada' : 'Sem recomendação de irrigação'}</span>
+          </div>
+          {!results.irrigationRecommended && results.noRecommendationReason && (
+            <p className="wb-no-reason">{results.noRecommendationReason}</p>
+          )}
+          <div className="wb-rec-fields">
+            <WbIndicator icon={Droplets} label="Déficit Hídrico" value={fmtMm(results.waterDeficitMm)} />
+            {results.irrigationRecommended && (
               <WbIndicator
                 icon={Clock}
                 label="Tempo de aspersor"
                 value={`${results.operatingTime.wholeHours}h ${results.operatingTime.minutes}min`}
               />
-            </div>
-          </div>
-        ) : (
-          <div className="wb-recommendation wb-recommendation-no">
-            <div className="wb-rec-header">
-              <ThumbsDown size={15} />
-              <span>Sem recomendação de irrigação</span>
-            </div>
-            {results.noRecommendationReason && (
-              <p className="wb-no-reason">{results.noRecommendationReason}</p>
             )}
           </div>
-        )}
+          <InfoDialogButton
+            label="Acionar irrigação automaticamente"
+            title="Acionar irrigação automaticamente"
+            message="Contate o administrador do sistema para habilitar o acionamento automático da irrigação"
+            style={{ marginTop: 14 }}
+          />
+        </div>
       </div>
 
       {/* Seção de metadados — revisão e indicação de corrente */}

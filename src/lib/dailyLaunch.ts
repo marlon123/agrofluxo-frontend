@@ -18,6 +18,11 @@ export function getDailyQueryRange(to: string) {
   return { from: date.toISOString().slice(0, 10), to }
 }
 
+// Consulta do histórico da área; sem data selecionada, o período termina em `today`.
+export function getDailyHistoryQuery(areaId: string, today: string) {
+  const { from, to } = getDailyQueryRange(today)
+  return { key: `${areaId}|${from}|${to}`, from, to }
+}
 export function mergeDailyLaunchRecords(weather: DailyWeather[], irrigation: ManualIrrigation[]) {
   const records = new Map<string, DailyLaunchRecord>()
   weather.forEach((entry) => records.set(entry.date, { ...(records.get(entry.date) || { date: entry.date }), date: entry.date, etpMm: entry.etpMm, precipitationMm: entry.precipitationMm }))

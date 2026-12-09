@@ -12,6 +12,26 @@ export type ManejoStepStateInput = {
   resultAvailable: boolean
 }
 
+// Estado inicial do fluxo de manejo; cada chamada retorna uma nova instância.
+export function createInitialManejoState() {
+  return {
+    currentStep: 0,
+    form: { launchDate: '', etp: '', precipitation: '', realIrrigation: '' } as DailyFormData,
+    errors: {} as Partial<Record<keyof DailyFormData, string>>,
+    selectedAreaId: '',
+    plans: [] as unknown[],
+    plansError: '',
+    planDialog: null,
+    dailyRecords: [] as unknown[],
+    dailyError: '',
+    dailyLoading: false,
+    dailySaving: false,
+    dailySaved: false,
+    notice: '',
+    reviewConfirmed: false,
+    resultAvailable: false,
+  }
+}
 const hasNonNegativeNumber = (value: string) => value.trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0
 
 export function isDailyDataValid(form: DailyFormData) {
