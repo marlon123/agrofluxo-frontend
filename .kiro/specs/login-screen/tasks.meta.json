@@ -1,0 +1,466 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Criar `src/lib/loginForm.ts` com tipos, constantes de rota e mensagem": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651838385
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651844275
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651862891
+      }
+    ],
+    "1.2 Implementar `validateLoginForm` e `clearLoginFieldError` em `src/lib/loginForm.ts`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651838671
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651865424
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651884301
+      }
+    ],
+    "2.1 Criar `tests/loginForm.test.ts` (formulário válido, só usuário vazio, só senha vazia, ambos vazios, valores só com espaços, aceitação de qualquer valor não vazio, `clearLoginFieldError` sem mutação e preservando o outro campo, constantes de rota)": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651838902
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651887411
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651930656
+      }
+    ],
+    "2.2 Adicionar `tests/loginForm.test.ts` ao final do script `test` do `package.json`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651839051
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651934801
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651966443
+      }
+    ],
+    "3.1 Criar `src/pages/LoginPage.tsx` com o formulário": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651839221
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651887959
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651931453
+      }
+    ],
+    "3.2 Implementar a validação e a navegação em `LoginPage`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651839386
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651935755
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651967085
+      }
+    ],
+    "3.3 Adicionar os links \"Esqueci minha senha\" e \"Criar conta\" em `LoginPage`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651839551
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651968559
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651997126
+      }
+    ],
+    "4.1 Adicionar a rota `/login` em `src/App.tsx`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651839735
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651999822
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797652021149
+      }
+    ],
+    "4.2 Adicionar o bloco `/* Tela de login */` ao final de `src/styles/index.css`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651839966
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651936422
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651967983
+      }
+    ],
+    "5.1 Executar `npm test` e `npm run build`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651840187
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797652021860
+      },
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797652045457
+      }
+    ],
+    "1. Criar o módulo puro de lógica do login": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651884477
+      }
+    ],
+    "2. Criar `tests/loginForm.test.ts` e registrá-lo no `npm test`": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651966671
+      }
+    ],
+    "3. Criar a página de login": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797651997362
+      }
+    ],
+    "4. Integrar a rota e os estilos": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797652021359
+      }
+    ],
+    "5. Verificação final": [
+      {
+        "executionId": "d1aa49b4-021a-4bca-89df-027c71b4d285",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797652045711
+      }
+    ],
+    "6.1 Alterar `src/lib/loginForm.ts`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653388591
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653396790
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653433318
+      }
+    ],
+    "6.2 Atualizar `tests/loginForm.test.ts` (subtítulo exato, `LOGIN_PATH` e `LOGIN_REDIRECT_PATH`)": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653388812
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653438022
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653497257
+      }
+    ],
+    "7.1 Criar `src/lib/loginModals.ts` com tipos, constantes e validações": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389017
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653397645
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653434372
+      }
+    ],
+    "7.2 Criar `tests/loginModals.test.ts` (e-mail válido e inválido, e-mail com espaços nas extremidades, recuperar senha vazio, inválido e válido, criar conta válido, vazio, só nome vazio, só sexo vazio, e-mail inválido e nome só com espaços, opções de sexo, `clearModalFieldError` sem mutação, textos das mensagens, formulários vazios iniciais)": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389165
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653439722
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653499629
+      }
+    ],
+    "7.3 Adicionar `tests/loginModals.test.ts` ao final do script `test` do `package.json`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389318
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653503559
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653666186
+      }
+    ],
+    "8.1 Alterar `src/pages/LoginPage.tsx`: subtítulo e botões de atalho": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389457
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653440642
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653498294
+      }
+    ],
+    "8.2 Criar `RecoverPasswordDialog` em `src/pages/LoginPage.tsx` com `ResourceDialog`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389612
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653504428
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653667221
+      }
+    ],
+    "8.3 Criar `CreateAccountDialog` em `src/pages/LoginPage.tsx` com `ResourceDialog`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389770
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653670561
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653722539
+      }
+    ],
+    "8.4 Implementar o fechamento das modais em `src/pages/LoginPage.tsx`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653389934
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653725940
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653751394
+      }
+    ],
+    "8.5 Adicionar em `src/styles/index.css`, no bloco `/* Tela de login */`, `.link-button` e, se não houver estilo existente de sucesso, `.login-success`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653390091
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653755166
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653785036
+      }
+    ],
+    "9.1 Alterar `src/components/Sidebar.tsx`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653390248
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653441387
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653496336
+      }
+    ],
+    "9.2 Adicionar `.logout-button` em `src/styles/index.css`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653390417
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653786357
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653822418
+      }
+    ],
+    "10.1 Executar `npm test` e `npm run build`": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653390598
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653823686
+      },
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653851343
+      }
+    ],
+    "6. Ajustar o login: subtítulo e remoção das rotas de atalho (ajuste pós-validação)": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653497426
+      }
+    ],
+    "7. Criar o módulo puro das modais": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653666407
+      }
+    ],
+    "8. Implementar as modais na página de login": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653785311
+      }
+    ],
+    "9. Adicionar \"Sair\" ao menu lateral": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653823025
+      }
+    ],
+    "10. Verificação final dos ajustes": [
+      {
+        "executionId": "f62d90ff-7906-437a-bd81-853c6ea516a1",
+        "chatSessionId": "sess_89070bd1-2245-44a8-b1e2-36ddb3e784ee",
+        "timestamp": 1797653851756
+      }
+    ]
+  }
+}
