@@ -1,0 +1,283 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Criar `src/lib/historyData.ts` com os tipos `HistoryServices`, `HistoryItem` e `HistoryResult`, as constantes `HISTORY_PAGE_SIZE` e `PLAN_CONCURRENCY` e a função `buildHistoryItems`": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648885581
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648892848
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648928166
+      }
+    ],
+    "1.2 Implementar `loadHistoryData` em `src/lib/historyData.ts`": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648885891
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648931708
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648962904
+      }
+    ],
+    "2.1 Criar `src/lib/historyFilters.ts` com `HistoryFilters`, `defaultHistoryFilters`, `hasActiveFilters`, `validateHistoryFilters`, `normalizeSearchText` e `applyHistoryFilters`": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648886037
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648893667
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648928940
+      }
+    ],
+    "2.2 Implementar em `src/lib/historyFilters.ts` as funções `sortHistoryItems`, `countActive`, `buildFilterOptions` e `paginateItems` e a constante `HISTORY_ITEMS_PER_PAGE`": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648886209
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648932444
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648963622
+      }
+    ],
+    "3.1 Criar `tests/historyData.test.ts` (composição de nomes, nomes ausentes, todas as páginas, planos de várias áreas, limite de concorrência, erro geral, falha parcial por área, falha de culturas ou solos e zero áreas)": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648886371
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648966601
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649026716
+      }
+    ],
+    "3.2 Criar `tests/historyFilters.test.ts` (situação, área, cultura, solo, período com limites e plano aberto, período inválido, busca sem diferenciar maiúsculas e acentos, filtros combinados, `hasActiveFilters`, ordenação, contagem de ativos, opções de filtro e paginação)": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648886549
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648967686
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649027749
+      }
+    ],
+    "3.3 Atualizar o script `test` do `package.json`, adicionando `tests/historyData.test.ts` e `tests/historyFilters.test.ts` ao final da lista": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648886684
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649030411
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649044024
+      }
+    ],
+    "4. Checkpoint: executar `npm test` e confirmar que todos os testes passam, sem `skip`, `todo` nem `only`": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648886829
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649046916
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649062142
+      }
+    ],
+    "5.1 Adicionar em `src/styles/index.css` as classes `history-filters`, `status-badge` (variante `closed`) e ajustes responsivos": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648887022
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649065022
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649128898
+      }
+    ],
+    "5.2 Criar `src/pages/HistoricoPage.tsx` com carga de dados, estados de carregamento, erro e aviso parcial": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648887243
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649065871
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649129703
+      }
+    ],
+    "5.3 Implementar em `HistoricoPage.tsx` a barra de filtros, a tabela, o resumo de totais e a paginação": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648887392
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649132258
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649186441
+      }
+    ],
+    "5.4 Implementar em `HistoricoPage.tsx` os estados vazios e o diálogo de detalhes": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648887544
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649189157
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649242253
+      }
+    ],
+    "5.5 Integrar a página ao aplicativo": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648887689
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649244811
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649287633
+      }
+    ],
+    "6. Verificação final": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648887842
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649290362
+      },
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649328895
+      }
+    ],
+    "1. Criar o módulo de carga e composição dos dados": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648963252
+      }
+    ],
+    "2. Criar o módulo de filtros, ordenação e paginação": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797648963789
+      }
+    ],
+    "3. Criar os testes da lógica pura e registrá-los no `package.json`": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649044239
+      }
+    ],
+    "5. Implementar a interface da tela de Histórico": [
+      {
+        "executionId": "4c689060-e55e-481b-8f3e-534d71bfee77",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797649287901
+      }
+    ],
+    "7. Ajustes de layout e textos após validação visual": [
+      {
+        "executionId": "0bdde9b6-5089-4d1b-a1d9-9b0bdc98b4b7",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797650377133
+      },
+      {
+        "executionId": "0bdde9b6-5089-4d1b-a1d9-9b0bdc98b4b7",
+        "chatSessionId": "sess_9779b6e9-c762-4368-963e-948b6669f28a",
+        "timestamp": 1797650464090
+      }
+    ]
+  }
+}

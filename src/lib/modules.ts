@@ -18,5 +18,5 @@ export const modules: Record<ModuleKey, ModuleConfig> = {
   culturas: { key: 'culturas', label: 'Culturas', title: 'Culturas', description: 'Gerencie as culturas disponíveis para o planejamento.', icon: Leaf, eyebrow: 'Cadastro', action: 'Nova cultura' },
   solos: { key: 'solos', label: 'Perfis de solo', title: 'Perfis de solo', description: 'Mantenha os perfis de solo usados nas recomendações.', icon: Mountain, eyebrow: 'Configuração', action: 'Novo perfil' },
   manejo: { key: 'manejo', label: 'Manejo hídrico', title: 'Manejo hídrico', description: 'Acompanhe o fluxo de informações para executar o balanço hídrico.', icon: Droplets, eyebrow: 'Operação' },
-  historico: { key: 'historico', label: 'Histórico', title: 'Histórico', description: 'Consulte os balanços hídricos executados ao longo do tempo.', icon: BarChart3, eyebrow: 'Consultas' },
+  historico: { key: 'historico', label: 'Histórico', title: 'Histórico', description: 'Consulte os planos de manejo e os balanços hídricos executados ao longo do tempo.', icon: BarChart3, eyebrow: 'Consultas' },
 }
