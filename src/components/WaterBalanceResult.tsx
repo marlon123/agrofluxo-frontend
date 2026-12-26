@@ -1,5 +1,6 @@
-import { BadgeCheck, CalendarDays, Clock, Droplets, FlaskConical, Gauge, Hash, Leaf, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { AlertTriangle, BadgeCheck, CalendarDays, Clock, Cog, Droplets, FlaskConical, Gauge, Hash, Leaf, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { InfoDialogButton } from './InfoDialogButton'
+import { describeOperatingTime, getIrrigationSystemLabel } from '../lib/irrigationSystem.ts'
 import type { WaterBalanceResult as WaterBalanceResultType } from '../lib/api/types'
 
 type Props = {
@@ -17,6 +18,7 @@ const fmtDateTime = (value: string) =>
 
 export function WaterBalanceResult({ result }: Props) {
   const { results, control } = result
+  const operating = describeOperatingTime(results, result.inputs)
 
   return (
     <div className="water-balance-result">
@@ -46,14 +48,26 @@ export function WaterBalanceResult({ result }: Props) {
           )}
           <div className="wb-rec-fields">
             <WbIndicator icon={Droplets} label="Déficit Hídrico" value={fmtMm(results.waterDeficitMm)} />
+            {result.inputs.irrigationSystem && (
+              <WbIndicator icon={Cog} label="Sistema de irrigação" value={getIrrigationSystemLabel(result.inputs.irrigationSystem)} />
+            )}
             {results.irrigationRecommended && (
-              <WbIndicator
-                icon={Clock}
-                label="Tempo de aspersor"
-                value={`${results.operatingTime.wholeHours}h ${results.operatingTime.minutes}min`}
-              />
+              <WbIndicator icon={Clock} label={operating.label} value={operating.value} />
+            )}
+            {results.irrigationRecommended && operating.pivot && (
+              <>
+                <WbIndicator icon={Gauge} label="Velocidade do pivô" value={operating.pivot.speed} />
+                <WbIndicator icon={Droplets} label="Lâmina por volta" value={operating.pivot.depth} />
+                <WbIndicator icon={Clock} label="Tempo de uma volta" value={operating.pivot.lapTime} />
+              </>
             )}
           </div>
+          {results.irrigationRecommended && operating.pivot?.warning && (
+            <div className="wb-reirrigation-alert" role="alert">
+              <AlertTriangle size={15} />
+              <span>{operating.pivot.warning}</span>
+            </div>
+          )}
           <InfoDialogButton
             label="Acionar irrigação automaticamente"
             title="Acionar irrigação automaticamente"

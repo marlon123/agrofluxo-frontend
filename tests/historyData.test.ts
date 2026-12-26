@@ -8,8 +8,8 @@ const paged = <T,>(content: T[], page: number, size: number, totalElements: numb
 const area = (id: string, name = `Área ${id}`) => ({ id, name } as Area)
 const crop = (id: string, name = `Cultura ${id}`) => ({ id, name } as Crop)
 const soil = (id: string, soilType = `Solo ${id}`) => ({ id, soilType } as SoilProfile)
-const plan = (id: string, areaId: string, endDate: string | null = null, cropId = 'c1', soilProfileId = 's1'): ManagementPlan => ({
-  id, areaId, cropId, soilProfileId, startDate: '2026-01-01', endDate, fFactor: 0.5, sprinklerRateMmPerHour: 10, minIrrigationIntervalDays: 1,
+const plan = (id: string, areaId: string, active = true, cropId = 'c1', soilProfileId = 's1'): ManagementPlan => ({
+  id, areaId, cropId, soilProfileId, startDate: '2026-01-01', endDate: '2026-12-31', active, fFactor: 0.5, sprinklerRateMmPerHour: 10, irrigationSystem: 'SPRINKLER', minIrrigationIntervalDays: 1,
 })
 
 type Options = {
@@ -60,7 +60,7 @@ function makeServices(options: Options = {}) {
 }
 
 test('buildHistoryItems compõe nomes de área, cultura e solo e marca plano ativo', () => {
-  const plans = [plan('p1', 'a1', null, 'c1', 's1'), plan('p2', 'a1', '2026-02-01', 'c1', 's1')]
+  const plans = [plan('p1', 'a1', true, 'c1', 's1'), plan('p2', 'a1', false, 'c1', 's1')]
   const items = buildHistoryItems(plans, [area('a1', 'Norte')], [crop('c1', 'Milho')], [soil('s1', 'Argiloso')])
   assert.equal(items.length, 2)
   assert.equal(items[0].areaName, 'Norte')
@@ -72,7 +72,7 @@ test('buildHistoryItems compõe nomes de área, cultura e solo e marca plano ati
 })
 
 test('buildHistoryItems deixa cultura e solo nulos quando não são encontrados', () => {
-  const items = buildHistoryItems([plan('p1', 'a1', null, 'x', 'y')], [area('a1', 'Norte')], [crop('c1')], [soil('s1')])
+  const items = buildHistoryItems([plan('p1', 'a1', true, 'x', 'y')], [area('a1', 'Norte')], [crop('c1')], [soil('s1')])
   assert.equal(items[0].cropName, null)
   assert.equal(items[0].soilName, null)
   assert.equal(items[0].areaName, 'Norte')
@@ -104,7 +104,7 @@ test('loadHistoryData junta os planos de várias áreas resolvendo os nomes', as
     areas: [area('a1', 'Norte'), area('a2', 'Sul')],
     crops: [crop('c1', 'Milho')],
     soils: [soil('s1', 'Arenoso')],
-    plans: { a1: [plan('p1', 'a1'), plan('p2', 'a1', '2026-03-01')], a2: [plan('p3', 'a2')] },
+    plans: { a1: [plan('p1', 'a1'), plan('p2', 'a1', false)], a2: [plan('p3', 'a2')] },
   })
   const result = await loadHistoryData(services)
   assert.equal(result.status, 'success')

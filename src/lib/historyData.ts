@@ -51,7 +51,7 @@ export function buildHistoryItems(plans: ManagementPlan[], areas: Area[], crops:
     areaName: areaNames.get(plan.areaId) ?? '',
     cropName: cropNames.get(plan.cropId) ?? null,
     soilName: soilNames.get(plan.soilProfileId) ?? null,
-    active: plan.endDate === null,
+    active: plan.active,
   }))
 }
 

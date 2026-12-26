@@ -25,8 +25,11 @@ export type CropInput = Omit<Crop, 'id'>
 export type SoilProfile = { id: UUID; soilType: string; fieldCapacity: number | null; permanentWiltingPoint: number | null; fieldCapacityGravimetricPct: number | null; permanentWiltingPointGravimetricPct: number | null; bulkDensity: number; effectiveRootDepth: number | null; availableWater: number | null; soilWaterUnit: MeasurementUnit | null; bulkDensityUnit: MeasurementUnit | null; rootDepthUnit: MeasurementUnit | null; availableWaterUnit: MeasurementUnit | null }
 export type SoilProfileInput = Omit<SoilProfile, 'id'>
 
-export type ManagementPlan = { id: UUID; areaId: UUID; cropId: UUID; soilProfileId: UUID; startDate: string; endDate: string | null; fFactor: number; sprinklerRateMmPerHour: number; minIrrigationIntervalDays: number }
-export type ManagementPlanInput = { cropId: UUID | null; soilProfileId: UUID | null; startDate: string | null; endDate: string | null; fFactor: number; sprinklerRateMmPerHour: number; minIrrigationIntervalDays: number }
+export type PlanIrrigationSystem = 'SPRINKLER' | 'CENTER_PIVOT'
+export type PivotTimingStatus = 'CONFIGURATION_FOUND' | 'REIRRIGATION_REQUIRED'
+export type PivotTiming = { status: PivotTimingStatus; speedPercent: number; depthMm: number; lapTimeHours: number }
+export type ManagementPlan = { id: UUID; areaId: UUID; cropId: UUID; soilProfileId: UUID; startDate: string; endDate: string; fFactor: number; sprinklerRateMmPerHour: number | null; minIrrigationIntervalDays: number; irrigationSystem: PlanIrrigationSystem; active: boolean }
+export type ManagementPlanInput = { cropId: UUID | null; soilProfileId: UUID | null; startDate: string | null; endDate: string; fFactor: number; sprinklerRateMmPerHour: number | null; minIrrigationIntervalDays: number; irrigationSystem: PlanIrrigationSystem; active: boolean }
 
 export type DailyWeather = { id: UUID; areaId: UUID; date: string; etpMm: number; precipitationMm: number }
 export type DailyWeatherInput = { date: string; etpMm: number; precipitationMm: number }
@@ -49,9 +52,10 @@ export type WaterBalanceInputsSnapshot = {
   rootDepthMm: number
   kc: number
   fFactor: number
-  sprinklerRateMmPerHour: number
+  sprinklerRateMmPerHour: number | null
   minIrrigationIntervalDays: number | null
   daysSinceReference: number | null
+  irrigationSystem: PlanIrrigationSystem | null
 }
 
 export type WaterBalanceResults = {
@@ -63,6 +67,7 @@ export type WaterBalanceResults = {
   irrigationRecommended: boolean
   noRecommendationReason: string | null
   operatingTime: WaterBalanceOperatingTime
+  pivotTiming: PivotTiming | null
 }
 
 export type WaterBalanceControl = {

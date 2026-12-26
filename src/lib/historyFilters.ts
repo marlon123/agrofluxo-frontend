@@ -1,7 +1,7 @@
 import type { HistoryItem } from './historyData.ts'
 
-// Situação do plano usada no filtro: todos, apenas ativos ou apenas encerrados.
-export type HistoryStatusFilter = 'all' | 'active' | 'closed'
+// Situação do plano usada no filtro: todos, apenas ativos ou apenas inativos.
+export type HistoryStatusFilter = 'all' | 'active' | 'inactive'
 
 export type HistoryFilters = {
   status: HistoryStatusFilter
@@ -68,14 +68,14 @@ export function applyHistoryFilters(items: HistoryItem[], filters: HistoryFilter
     const { plan } = item
 
     if (filters.status === 'active' && !item.active) return false
-    if (filters.status === 'closed' && item.active) return false
+    if (filters.status === 'inactive' && item.active) return false
     if (filters.areaId && plan.areaId !== filters.areaId) return false
     if (filters.cropId && plan.cropId !== filters.cropId) return false
     if (filters.soilProfileId && plan.soilProfileId !== filters.soilProfileId) return false
 
-    // Interseção de intervalos; plano sem data final não tem limite superior.
+    // Interseção de intervalos entre o período do plano e o período filtrado.
     if (periodTo && plan.startDate > periodTo) return false
-    if (periodFrom && plan.endDate !== null && plan.endDate < periodFrom) return false
+    if (periodFrom && plan.endDate < periodFrom) return false
 
     if (search) {
       const text = normalizeSearchText(

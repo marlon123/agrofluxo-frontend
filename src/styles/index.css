@@ -113,6 +113,8 @@
 .wb-rec-fields { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
 .wb-rec-fields .wb-indicator { background:#fff; }
 .wb-recommendation-yes .wb-rec-fields .wb-indicator { border-color:#BBF7D0; }
+.wb-reirrigation-alert { display:flex; align-items:flex-start; gap:8px; margin-top:10px; padding:10px 12px; border-radius:7px; background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; font-size:11px; line-height:1.5; }
+.wb-reirrigation-alert svg { flex:0 0 auto; margin-top:2px; }
 .wb-no-reason { margin:6px 0 0; font-size:11px; line-height:1.5; color:var(--muted); }
 .wb-meta { display:grid; gap:8px; }
 .wb-meta-row { display:flex; align-items:center; gap:7px; font-size:11px; color:var(--muted); }
@@ -156,3 +158,5 @@
 
 /* Botão "Sair" da barra lateral: reproduz .nav-item em um <button> */
 .logout-button { width:100%; margin-top:4px; border:0; background:transparent; font-family:inherit; cursor:pointer; text-align:left; }
+.form-field.checkbox-field .checkbox-row { display:flex; align-items:center; gap:8px; }
+.form-field.checkbox-field input[type=checkbox] { width:16px; height:16px; padding:0; flex:0 0 auto; accent-color:var(--green-700); }

@@ -23,14 +23,15 @@ type ItemOverrides = {
   cropId?: string
   soilProfileId?: string
   startDate?: string
-  endDate?: string | null
+  endDate?: string
+  active?: boolean
   areaName?: string
   cropName?: string | null
   soilName?: string | null
 }
 
 function makeItem(overrides: ItemOverrides = {}): HistoryItem {
-  const endDate = overrides.endDate === undefined ? '2024-06-30' : overrides.endDate
+  const endDate = overrides.endDate ?? '2024-06-30'
   return {
     plan: {
       id: overrides.id ?? 'plan-1',
@@ -39,14 +40,15 @@ function makeItem(overrides: ItemOverrides = {}): HistoryItem {
       soilProfileId: overrides.soilProfileId ?? 'soil-1',
       startDate: overrides.startDate ?? '2024-01-01',
       endDate,
+      active: overrides.active ?? false,
       fFactor: 0.5,
-      sprinklerRateMmPerHour: 10,
+      sprinklerRateMmPerHour: 10, irrigationSystem: 'SPRINKLER',
       minIrrigationIntervalDays: 2,
     },
     areaName: overrides.areaName ?? 'Área Norte',
     cropName: overrides.cropName === undefined ? 'Milho' : overrides.cropName,
     soilName: overrides.soilName === undefined ? 'Argiloso' : overrides.soilName,
-    active: endDate === null,
+    active: overrides.active ?? false,
   }
 }
 
@@ -59,7 +61,7 @@ function ids(items: HistoryItem[]): string[] {
 }
 
 test('applyHistoryFilters retorna todos os itens com filtros padrão', () => {
-  const items = [makeItem({ id: 'a' }), makeItem({ id: 'b', endDate: null })]
+  const items = [makeItem({ id: 'a' }), makeItem({ id: 'b', active: true })]
   assert.deepEqual(ids(applyHistoryFilters(items, defaultHistoryFilters)), ['a', 'b'])
 })
 
@@ -68,13 +70,13 @@ test('applyHistoryFilters retorna lista vazia para entrada vazia', () => {
 })
 
 test('applyHistoryFilters filtra apenas planos ativos', () => {
-  const items = [makeItem({ id: 'a', endDate: null }), makeItem({ id: 'b' })]
+  const items = [makeItem({ id: 'a', active: true }), makeItem({ id: 'b' })]
   assert.deepEqual(ids(applyHistoryFilters(items, makeFilters({ status: 'active' }))), ['a'])
 })
 
-test('applyHistoryFilters filtra apenas planos encerrados', () => {
-  const items = [makeItem({ id: 'a', endDate: null }), makeItem({ id: 'b' })]
-  assert.deepEqual(ids(applyHistoryFilters(items, makeFilters({ status: 'closed' }))), ['b'])
+test('applyHistoryFilters filtra apenas planos inativos', () => {
+  const items = [makeItem({ id: 'a', active: true }), makeItem({ id: 'b' })]
+  assert.deepEqual(ids(applyHistoryFilters(items, makeFilters({ status: 'inactive' }))), ['b'])
 })
 
 test('applyHistoryFilters filtra por área', () => {
@@ -115,14 +117,14 @@ test('applyHistoryFilters exclui plano que começa depois da data final do perí
   assert.deepEqual(applyHistoryFilters(items, makeFilters({ periodTo: '2024-05-01' })), [])
 })
 
-test('applyHistoryFilters trata plano em aberto como sem limite superior no período', () => {
-  const items = [makeItem({ id: 'a', startDate: '2024-01-01', endDate: null })]
+test('applyHistoryFilters inclui plano ativo com data final dentro do período', () => {
+  const items = [makeItem({ id: 'a', startDate: '2024-01-01', endDate: '2030-06-30', active: true })]
   const filters = makeFilters({ periodFrom: '2030-01-01', periodTo: '2030-12-31' })
   assert.deepEqual(ids(applyHistoryFilters(items, filters)), ['a'])
 })
 
-test('applyHistoryFilters exclui plano em aberto que começa depois do fim do período', () => {
-  const items = [makeItem({ id: 'a', startDate: '2025-01-01', endDate: null })]
+test('applyHistoryFilters exclui plano ativo que começa depois do fim do período', () => {
+  const items = [makeItem({ id: 'a', startDate: '2025-01-01', endDate: '2025-12-31', active: true })]
   assert.deepEqual(applyHistoryFilters(items, makeFilters({ periodTo: '2024-12-31' })), [])
 })
 
@@ -174,9 +176,9 @@ test('applyHistoryFilters ignora espaços nas pontas da busca e nomes nulos', ()
 
 test('applyHistoryFilters combina filtros com E lógico', () => {
   const items = [
-    makeItem({ id: 'a', areaId: 'area-1', cropId: 'crop-1', endDate: null }),
-    makeItem({ id: 'b', areaId: 'area-1', cropId: 'crop-2', endDate: null }),
-    makeItem({ id: 'c', areaId: 'area-2', cropId: 'crop-1', endDate: null }),
+    makeItem({ id: 'a', areaId: 'area-1', cropId: 'crop-1', active: true }),
+    makeItem({ id: 'b', areaId: 'area-1', cropId: 'crop-2', active: true }),
+    makeItem({ id: 'c', areaId: 'area-2', cropId: 'crop-1', active: true }),
     makeItem({ id: 'd', areaId: 'area-1', cropId: 'crop-1' }),
   ]
   const filters = makeFilters({ status: 'active', areaId: 'area-1', cropId: 'crop-1' })
@@ -184,7 +186,7 @@ test('applyHistoryFilters combina filtros com E lógico', () => {
 })
 
 test('applyHistoryFilters não altera a lista de entrada', () => {
-  const items = [makeItem({ id: 'a' }), makeItem({ id: 'b', endDate: null })]
+  const items = [makeItem({ id: 'a' }), makeItem({ id: 'b', active: true })]
   const copy = [...items]
   applyHistoryFilters(items, makeFilters({ status: 'active' }))
   assert.deepEqual(items, copy)
@@ -237,8 +239,8 @@ test('sortHistoryItems não altera o array de entrada', () => {
   assert.notEqual(sorted, items)
 })
 
-test('countActive conta apenas planos sem data final', () => {
-  const items = [makeItem({ endDate: null }), makeItem(), makeItem({ endDate: null })]
+test('countActive conta apenas planos ativos', () => {
+  const items = [makeItem({ active: true }), makeItem(), makeItem({ active: true })]
   assert.equal(countActive(items), 2)
 })
 

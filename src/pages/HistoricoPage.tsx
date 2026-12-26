@@ -11,6 +11,7 @@ import { areasService, cropsService, managementPlansService, soilProfilesService
 import { loadHistoryData } from '../lib/historyData'
 import type { HistoryItem, HistoryServices } from '../lib/historyData'
 import { formatDate } from '../lib/formatters'
+import { getIrrigationSystemLabel } from '../lib/irrigationSystem.ts'
 import {
   applyHistoryFilters, buildFilterOptions, countActive, defaultHistoryFilters, hasActiveFilters,
   HISTORY_ITEMS_PER_PAGE, paginateItems, sortHistoryItems, validateHistoryFilters,
@@ -140,7 +141,7 @@ export function HistoricoPage() {
                 <select value={filters.status} onChange={(event) => updateFilter({ status: event.target.value as HistoryStatusFilter })}>
                   <option value="all">Todas</option>
                   <option value="active">Ativos</option>
-                  <option value="closed">Encerrados</option>
+                  <option value="inactive">Inativos</option>
                 </select>
               </label>
               <label className="compact-select">
@@ -204,6 +205,7 @@ export function HistoricoPage() {
                   <th>Início</th>
                   <th>Fim</th>
                   <th>Situação</th>
+                  <th>Sistema de irrigação</th>
                   <th className="numeric-header">Fator F</th>
                   <th className="numeric-header">Taxa do aspersor (mm/h)</th>
                   <th className="numeric-header">Intervalo mínimo de rega (dias)</th>
@@ -217,10 +219,11 @@ export function HistoricoPage() {
                     <td>{item.cropName ?? 'Cultura não encontrada'}</td>
                     <td>{item.soilName ?? 'Solo não encontrado'}</td>
                     <td>{formatDate(item.plan.startDate)}</td>
-                    <td>{item.plan.endDate === null ? 'Em aberto' : formatDate(item.plan.endDate)}</td>
-                    <td>{item.active ? <span className="current-badge">Ativo</span> : <span className="status-badge closed">Encerrado</span>}</td>
+                    <td>{formatDate(item.plan.endDate)}</td>
+                    <td>{item.active ? <span className="current-badge">Ativo</span> : <span className="status-badge closed">Inativo</span>}</td>
+                    <td>{getIrrigationSystemLabel(item.plan.irrigationSystem)}</td>
                     <td className="numeric-cell">{formatNumber(item.plan.fFactor)}</td>
-                    <td className="numeric-cell">{formatNumber(item.plan.sprinklerRateMmPerHour)}</td>
+                    <td className="numeric-cell">{item.plan.sprinklerRateMmPerHour === null ? '—' : formatNumber(item.plan.sprinklerRateMmPerHour)}</td>
                     <td className="numeric-cell">{formatNumber(item.plan.minIrrigationIntervalDays)}</td>
                     <td><button type="button" className="text-action" onClick={() => setDetail(item)} aria-label={`Detalhes do plano de ${item.areaName}`}>Detalhes</button></td>
                   </tr>
@@ -249,10 +252,11 @@ export function HistoricoPage() {
             <ReadOnlyField label="Área" value={detail.areaName} />
             <ReadOnlyField label="Cultura" value={detail.cropName ?? 'Cultura não encontrada'} />
             <ReadOnlyField label="Solo" value={detail.soilName ?? 'Solo não encontrado'} />
-            <ReadOnlyField label="Situação" value={detail.active ? 'Ativo' : 'Encerrado'} />
-            <ReadOnlyField label="Período" value={detail.plan.endDate === null ? `Desde ${formatDate(detail.plan.startDate)} (em aberto)` : `${formatDate(detail.plan.startDate)} a ${formatDate(detail.plan.endDate)}`} />
+            <ReadOnlyField label="Situação" value={detail.active ? 'Ativo' : 'Inativo'} />
+            <ReadOnlyField label="Período" value={`${formatDate(detail.plan.startDate)} a ${formatDate(detail.plan.endDate)}`} />
+            <ReadOnlyField label="Sistema de irrigação" value={getIrrigationSystemLabel(detail.plan.irrigationSystem)} />
             <ReadOnlyField label="Fator F" value={formatNumber(detail.plan.fFactor)} />
-            <ReadOnlyField label="Taxa do aspersor (mm/h)" value={formatNumber(detail.plan.sprinklerRateMmPerHour)} />
+            <ReadOnlyField label="Taxa do aspersor (mm/h)" value={detail.plan.sprinklerRateMmPerHour === null ? 'Não se aplica' : formatNumber(detail.plan.sprinklerRateMmPerHour)} />
             <ReadOnlyField label="Intervalo mínimo de rega (dias)" value={formatNumber(detail.plan.minIrrigationIntervalDays)} />
           </div>
         </ResourceDialog>
